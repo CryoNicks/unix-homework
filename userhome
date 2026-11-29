@@ -1,0 +1,31 @@
+file="/etc/passwd"
+
+if [[ "$1" == "--help" || "$1" == "--usage" ]]; then
+    echo "Usage: userhome [-f file] [username]"
+    exit 0
+fi
+
+if [[ "$1" == "-f" ]]; then
+    file="$2"
+    username="$3"
+else
+    username="$1"
+fi
+
+if [[ -z "$username" ]]; then
+    username="$USER"
+fi
+
+if [[ ! -f "$file" ]]; then
+    echo "File not found" >&2
+    exit 2
+fi
+
+line=$(grep "^$username:" "$file")
+
+if [[ -z "$line" ]]; then
+    echo "User not found" >&2
+    exit 1
+fi
+
+echo "$line" | cut -d ':' -f 6
