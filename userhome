@@ -1,4 +1,5 @@
 file="/etc/passwd"
+username="$1"
 
 if [[ "$1" == "--help" || "$1" == "--usage" ]]; then
     echo "Usage: userhome [-f file] [username]"
@@ -8,8 +9,6 @@ fi
 if [[ "$1" == "-f" ]]; then
     file="$2"
     username="$3"
-else
-    username="$1"
 fi
 
 if [[ -z "$username" ]]; then
